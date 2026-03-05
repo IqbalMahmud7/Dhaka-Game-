@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhaka Survival Challenge</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#0f172a;
+color:white;
+text-align:center;
+margin:0;
+padding:20px;
+}
+
+.game{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+max-width:400px;
+margin:auto;
+}
+
+h1{
+font-size:24px;
+}
+
+button{
+display:block;
+width:100%;
+margin:10px 0;
+padding:14px;
+font-size:16px;
+border:none;
+border-radius:10px;
+background:#38bdf8;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+#timer{
+font-size:18px;
+margin-bottom:10px;
+color:#facc15;
+}
+
+.result{
+font-size:18px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚦 Dhaka Survival Challenge</h1>
+
+<div class="game">
+
+<div id="timer">Time: 20</div>
+
+<h3 id="question"></h3>
+
+<div id="answers"></div>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+let questions=[
+{
+q:"Morning in Dhaka. What transport do you choose?",
+a:[
+{text:"🚌 Traffic Bus",score:1},
+{text:"🛺 Rickshaw",score:2},
+{text:"🚇 Metro Rail",score:3}
+]
+},
+
+{
+q:"You're hungry. What do you eat?",
+a:[
+{text:"🍛 Biryani",score:3},
+{text:"🥙 Fuchka",score:2},
+{text:"☕ Street Tea",score:1}
+]
+},
+
+{
+q:"Evening problem appears. What do you face?",
+a:[
+{text:"🌫 Air Pollution",score:1},
+{text:"🌧 Rain + Waterlogging",score:2},
+{text:"💡 Load Shedding",score:1}
+]
+}
+
+];
+
+let current=0;
+let score=0;
+let time=20;
+
+function startTimer(){
+
+let timer=setInterval(function(){
+
+time--;
+
+document.getElementById("timer").innerText="Time: "+time;
+
+if(time<=0){
+clearInterval(timer);
+finishGame();
+}
+
+},1000);
+
+}
+
+function showQuestion(){
+
+if(current>=questions.length){
+finishGame();
+return;
+}
+
+let q=questions[current];
+
+document.getElementById("question").innerText=q.q;
+
+let html="";
+
+q.a.forEach(option=>{
+html+=`<button onclick="selectAnswer(${option.score})">${option.text}</button>`;
+});
+
+document.getElementById("answers").innerHTML=html;
+
+}
+
+function selectAnswer(points){
+
+score+=points;
+
+current++;
+
+showQuestion();
+
+}
+
+function finishGame(){
+
+let message="";
+
+if(score>=7) message="😎 True Dhaka Survivor!";
+else if(score>=4) message="🚦 Traffic Fighter!";
+else message="😂 Dhaka defeated you!";
+
+document.querySelector(".game").innerHTML=
+"<h2>Your Score: "+score+"</h2><p>"+message+"</p>";
+
+}
+
+startTimer();
+showQuestion();
+
+</script>
+
+</body>
+</html>
